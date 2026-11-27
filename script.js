@@ -8,14 +8,16 @@ const games = [
   { title: 'Block Shift', genre: 'Puzzle', rating: '4.4', downloads: 4300, badge: 'Gratis', image: 'https://images.unsplash.com/photo-1553484771-371a605b060b?auto=format&fit=crop&w=900&q=85', description: 'Geser ruang, susun pola, dan pecahkan teka-teki geometris yang makin rumit.' },
   { title: 'Dash Garden', genre: 'Arcade', rating: '4.7', downloads: 6100, badge: 'Baru', image: 'https://images.unsplash.com/photo-1497250681960-ef046c08a56e?auto=format&fit=crop&w=900&q=85', description: 'Lari melompati taman yang tumbuh saat kau bergerak dalam arcade hijau yang berdenyut.' },
   { title: 'Mountaint Drop', genre: 'Adventure', rating: '4.8', downloads: 12900, badge: 'Populer', image: 'https://images.unsplash.com/photo-1795635463742-c9d8063b2b71?q=80&w=725&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D', description: 'Mendaki gunung yang menjulang tinggi, melewati tebing curam, dan melewati bebatuan yang menakjubkan dalam perjalanan epik ini.' },
-  { title: 'Puzzle Prism', genre: 'Puzzle', rating: '4.6', downloads: 5400, badge: 'Gratis', image: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=900&q=85', description: 'Putar prisma berwarna untuk mencocokkan pola dan pecahkan teka-teki yang menantang.' }
+  { title: 'Puzzle Prism', genre: 'Puzzle', rating: '4.6', downloads: 5400, badge: 'Gratis', image: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=900&q=85', description: 'Putar prisma berwarna untuk mencocokkan pola dan pecahkan teka-teki yang menantang.' },
+  { title: 'Haunted Circuit', genre: 'Simulation', rating: '4.6', downloads: 7500, badge: 'Pilihan editor', image: 'https://images.unsplash.com/photo-1536909526839-8f10e29ba80c?q=80&w=870&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D', description: 'Ikutlah di balapan epik di sirkuit internasional yang menakjubkan, dengan mobil-mobil dari berbagai belahan dunia. Uji kemampuanmu dalam mengendalikan kendaraan dan menaklukkan tikungan tajam.' }
 ];
 
 const genreLabels = {
   Adventure: 'Petualangan',
   Arcade: 'Arcade',
   Puzzle: 'Teka-teki',
-  Horror: 'Horor'
+  Horror: 'Horor',
+  Simulation: 'Simulasi'
 };
 const grid = document.getElementById('gameGrid');
 const searchInput = document.getElementById('searchInput');
