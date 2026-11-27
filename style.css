@@ -244,6 +244,7 @@ img[hidden] { display: none; }
   margin-bottom: 28px;
 }
 .section-heading .eyebrow, .popular-strip .eyebrow { margin-bottom: 10px; }
+.popular-note { margin: 10px 0 0; color: var(--inverted-muted); font-size: 12px; line-height: 1.5; }
 .section-heading h2, .popular-strip h2 {
   margin: 0;
   font-family: "Space Grotesk", sans-serif;

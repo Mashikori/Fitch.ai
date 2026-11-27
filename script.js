@@ -52,6 +52,28 @@ function closeMenu() {
   menuButton.setAttribute('aria-expanded', 'false');
 }
 
+function setActiveNav(sectionId) {
+  navLinks.querySelectorAll('a').forEach(link => {
+    const isActive = link.hash === `#${sectionId}`;
+    link.classList.toggle('active', isActive);
+    if (isActive) link.setAttribute('aria-current', 'location');
+    else link.removeAttribute('aria-current');
+  });
+}
+
+if ('IntersectionObserver' in window) {
+  const sectionObserver = new IntersectionObserver(entries => {
+    const activeEntry = entries
+      .filter(entry => entry.isIntersecting)
+      .sort((entryA, entryB) => entryB.intersectionRatio - entryA.intersectionRatio)[0];
+    if (activeEntry) setActiveNav(activeEntry.target.id);
+  }, { rootMargin: '-20% 0px -60% 0px' });
+  document.querySelectorAll('.nav-links a').forEach(link => {
+    const section = document.querySelector(link.hash);
+    if (section) sectionObserver.observe(section);
+  });
+}
+
 function renderGames(list) {
   grid.innerHTML = list.map((game, index) => `
     <article class="game-card" data-index="${games.indexOf(game)}" role="button" tabindex="0" aria-label="Lihat detail ${game.title}" style="animation-delay:${index * 45}ms">
@@ -133,7 +155,10 @@ menuButton.addEventListener('click', () => {
   menuButton.setAttribute('aria-expanded', String(!isOpen));
 });
 navLinks.addEventListener('click', event => {
-  if (event.target.closest('a')) closeMenu();
+  const link = event.target.closest('a');
+  if (!link) return;
+  setActiveNav(link.hash.slice(1));
+  closeMenu();
 });
 document.addEventListener('click', event => {
   if (!event.target.closest('.topbar')) closeMenu();
@@ -178,12 +203,14 @@ dialog.addEventListener('click', event => {
 });
 
 const themeToggle = document.querySelector('.theme-toggle');
+const themeColorMeta = document.querySelector('meta[name="theme-color"]');
 const savedTheme = localStorage.getItem('fitch-theme');
 if (savedTheme === 'dark') document.documentElement.dataset.theme = 'dark';
 updateThemeIcon();
 
 function updateThemeIcon() {
   const isDark = document.documentElement.dataset.theme === 'dark';
+  themeColorMeta.content = isDark ? '#111214' : '#f3f1ec';
   themeToggle.innerHTML = `<i class="theme-icon" data-lucide="${isDark ? 'sun' : 'moon'}"></i>`;
   if (window.lucide) lucide.createIcons();
 }
