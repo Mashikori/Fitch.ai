@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#f3f1ec">
+  <meta name="theme-color" content="#f5f2ed">
   <meta name="description" content="Temukan game indie pilihan dari kreator independen Indonesia. Jelajahi petualangan, arcade, teka-teki, dan horor.">
   <title>Fitch.ai - Temukan game indie baru</title>
   <meta property="og:type" content="website">
@@ -17,15 +17,15 @@
 </head>
 <body>
   <header class="topbar">
-    <a class="brand" href="#" aria-label="Fitch.ai beranda">
+    <a class="brand" href="index.html" aria-label="Fitch.ai beranda">
       <span class="brand-mark">F</span>
       <span>Fitch<span class="brand-dot">.ai</span></span>
     </a>
 
     <nav class="nav-links" id="primaryNavigation" aria-label="Navigasi utama">
-      <a class="active" href="#discover" aria-current="location">Beranda</a>
-      <a href="#browse">Jelajahi</a>
-      <a href="#popular">Populer</a>
+      <a class="active" href="index.html" aria-current="page">Beranda</a>
+      <a href="browse.html">Jelajahi</a>
+      <a href="about.html">Tentang aku</a>
     </nav>
 
     <div class="top-actions">
@@ -49,15 +49,16 @@
         <p class="eyebrow">KURASI HARI INI</p>
         <h1>Game Indie,<br><span>Kualitas Terbaik!</span></h1>
         <p class="hero-description">Temukan pengalaman baru buatan kreator independen dari INDONESIA!</p>
-        <button class="primary-button" type="button" data-scroll="gameGrid">
+        <a class="primary-button" href="browse.html">
           Jelajahi game
           <i data-lucide="arrow-down-right"></i>
-        </button>
+        </a>
       </div>
 
       <div class="hero-visual">
         <img src="https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=1100&q=85" alt="Set ruang game yang berwarna neon">
         <span class="image-fallback" role="img" aria-label="Pratinjau game tidak tersedia" hidden>Pratinjau tidak tersedia</span>
+        <span class="hero-sticker"><i data-lucide="sparkles"></i> INDIE SPOTLIGHT</span>
         <div class="hero-card">
           <div>
             <span class="status-dot"></span>
@@ -69,64 +70,31 @@
       </div>
     </section>
 
-    <section class="catalog" id="browse">
-      <div class="section-heading">
-        <div>
-          <p class="eyebrow">UNTUKMU</p>
-          <h2>Game pilihan</h2>
-        </div>
-        <button class="text-button" type="button">Lihat semua <i data-lucide="arrow-right"></i></button>
-      </div>
-
-      <div class="toolbar">
-        <div class="search-box">
-          <i data-lucide="search"></i>
-          <label class="visually-hidden" for="searchInput">Cari game atau genre</label>
-          <input id="searchInput" type="search" placeholder="Cari game atau genre..." autocomplete="off">
-        </div>
-        <div class="filter-row" role="group" aria-label="Filter genre">
-          <button class="filter active" type="button" data-filter="All" aria-pressed="true">Semua</button>
-          <button class="filter" type="button" data-filter="Adventure" aria-pressed="false">Petualangan</button>
-          <button class="filter" type="button" data-filter="Arcade" aria-pressed="false">Arcade</button>
-          <button class="filter" type="button" data-filter="Puzzle" aria-pressed="false">Teka-teki</button>
-          <button class="filter" type="button" data-filter="Horror" aria-pressed="false">Horor</button>
-          <button class="filter" type="button" data-filter="Simulation" aria-pressed="false">Simulasi</button>
-        </div>
-      </div>
-
-      <div class="game-grid" id="gameGrid"></div>
-      <p class="visually-hidden" id="resultsStatus" role="status" aria-live="polite"></p>
-      <p class="empty-state" id="emptyState">Tidak ada game yang cocok dengan pencarianmu.</p>
+    <section class="home-shortcuts" aria-label="Jelajahi Fitch.ai">
+      <a class="home-shortcut" href="browse.html">
+        <span class="eyebrow">KATALOG GAME</span>
+        <strong>Temukan game indie pilihan</strong>
+        <span>Jelajahi berbagai genre dan temukan game yang cocok untukmu.</span>
+        <i data-lucide="arrow-up-right"></i>
+      </a>
+      <a class="home-shortcut" href="about.html">
+        <span class="eyebrow">TENTANG AKU</span>
+        <strong>Kenali kreator Fitch.ai</strong>
+        <span>Kenali cerita di balik proyek katalog game indie ini.</span>
+        <i data-lucide="arrow-up-right"></i>
+      </a>
     </section>
 
-    <section class="popular-strip" id="popular">
+    <section class="popular-strip home-popular" aria-labelledby="popularTitle">
       <div>
         <p class="eyebrow">POPULARITAS KATALOG</p>
-        <h2>Unduhan terbanyak</h2>
+        <h2 id="popularTitle">Unduhan terbanyak</h2>
         <p class="popular-note">Jumlah unduhan saat ini masih berupa data contoh.</p>
       </div>
       <div class="popular-list" id="popularList"></div>
+      <a class="text-button home-popular-link" href="browse.html">Jelajahi semua game <i data-lucide="arrow-right"></i></a>
     </section>
   </main>
-
-  <dialog class="game-dialog" id="gameDialog" aria-labelledby="dialogTitle">
-    <button class="dialog-close icon-button" type="button" aria-label="Tutup"><i data-lucide="x"></i></button>
-    <div class="dialog-media">
-      <img id="dialogImage" alt="">
-      <span class="image-fallback" role="img" aria-label="Pratinjau game tidak tersedia" hidden>Pratinjau tidak tersedia</span>
-    </div>
-    <div class="dialog-content">
-      <p class="dialog-genre" id="dialogGenre"></p>
-      <h2 id="dialogTitle"></h2>
-      <p id="dialogDescription"></p>
-      <div class="dialog-meta">
-        <span><i data-lucide="star"></i> <strong id="dialogRating"></strong></span>
-        <span><i data-lucide="download"></i> <strong id="dialogDownloads"></strong></span>
-      </div>
-      <button class="primary-button play-button" type="button">Mainkan sekarang <i data-lucide="play"></i></button>
-      <p class="play-notice" id="playNotice" role="status" aria-live="polite" hidden></p>
-    </div>
-  </dialog>
 
   <script src="script.js"></script>
 </body>

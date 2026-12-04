@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f5f2ed">
+  <meta name="description" content="Jelajahi game indie pilihan dari kreator independen Indonesia berdasarkan genre dan pencarianmu.">
+  <title>Jelajahi game indie - Fitch.ai</title>
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Jelajahi game indie - Fitch.ai">
+  <meta property="og:description" content="Temukan game indie pilihan dari berbagai genre.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html" aria-label="Fitch.ai beranda">
+      <span class="brand-mark">F</span>
+      <span>Fitch<span class="brand-dot">.ai</span></span>
+    </a>
+    <nav class="nav-links" id="primaryNavigation" aria-label="Navigasi utama">
+      <a href="index.html">Beranda</a>
+      <a class="active" href="browse.html" aria-current="page">Jelajahi</a>
+      <a href="about.html">Tentang aku</a>
+    </nav>
+    <div class="top-actions">
+      <button class="icon-button search-toggle" type="button" aria-label="Cari" title="Cari">
+        <i data-lucide="search"></i>
+      </button>
+      <button class="theme-toggle" type="button" aria-label="Ganti tema" title="Ganti tema">
+        <i class="theme-icon" data-lucide="moon"></i>
+      </button>
+      <button class="login-button" type="button">Masuk</button>
+      <button class="icon-button menu-button" type="button" aria-label="Menu" title="Menu" aria-expanded="false" aria-controls="primaryNavigation">
+        <i data-lucide="menu"></i>
+      </button>
+    </div>
+  </header>
+  <div class="action-notice" id="actionNotice" role="status" aria-live="polite" hidden></div>
+
+  <main>
+    <section class="catalog" id="browse">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">KATALOG GAME INDIE</p>
+          <h1>Jelajahi game</h1>
+        </div>
+        <button class="text-button" type="button">Lihat semua <i data-lucide="arrow-right"></i></button>
+      </div>
+      <p class="catalog-note">Game dan angka unduhan di katalog ini masih berupa data contoh.</p>
+
+      <div class="toolbar">
+        <div class="search-box">
+          <i data-lucide="search"></i>
+          <label class="visually-hidden" for="searchInput">Cari game atau genre</label>
+          <input id="searchInput" type="search" placeholder="Cari game atau genre..." autocomplete="off">
+        </div>
+        <div class="filter-row" role="group" aria-label="Filter genre">
+          <button class="filter active" type="button" data-filter="All" aria-pressed="true">Semua</button>
+          <button class="filter" type="button" data-filter="Adventure" aria-pressed="false">Petualangan</button>
+          <button class="filter" type="button" data-filter="Arcade" aria-pressed="false">Arcade</button>
+          <button class="filter" type="button" data-filter="Puzzle" aria-pressed="false">Teka-teki</button>
+          <button class="filter" type="button" data-filter="Horror" aria-pressed="false">Horor</button>
+          <button class="filter" type="button" data-filter="Simulation" aria-pressed="false">Simulasi</button>
+        </div>
+      </div>
+
+      <div class="game-grid" id="gameGrid"></div>
+      <p class="visually-hidden" id="resultsStatus" role="status" aria-live="polite"></p>
+      <p class="empty-state" id="emptyState">Tidak ada game yang cocok dengan pencarianmu.</p>
+    </section>
+  </main>
+
+  <dialog class="game-dialog" id="gameDialog" aria-labelledby="dialogTitle">
+    <button class="dialog-close icon-button" type="button" aria-label="Tutup"><i data-lucide="x"></i></button>
+    <div class="dialog-media">
+      <img id="dialogImage" alt="">
+      <span class="image-fallback" role="img" aria-label="Pratinjau game tidak tersedia" hidden>Pratinjau tidak tersedia</span>
+    </div>
+    <div class="dialog-content">
+      <p class="dialog-genre" id="dialogGenre"></p>
+      <h2 id="dialogTitle"></h2>
+      <p id="dialogDescription"></p>
+      <div class="dialog-meta">
+        <span><i data-lucide="star"></i> <strong id="dialogRating"></strong></span>
+        <span><i data-lucide="download"></i> <strong id="dialogDownloads"></strong></span>
+      </div>
+      <button class="primary-button play-button" type="button">Mainkan sekarang <i data-lucide="play"></i></button>
+      <p class="play-notice" id="playNotice" role="status" aria-live="polite" hidden></p>
+    </div>
+  </dialog>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f5f2ed">
+  <meta name="description" content="Kenali kreator Fitch.ai dan cerita di balik katalog game indie ini.">
+  <title>Tentang aku - Fitch.ai</title>
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Tentang aku - Fitch.ai">
+  <meta property="og:description" content="Kenali kreator Fitch.ai dan cerita di balik katalog game indie ini.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html" aria-label="Fitch.ai beranda">
+      <span class="brand-mark">F</span>
+      <span>Fitch<span class="brand-dot">.ai</span></span>
+    </a>
+    <nav class="nav-links" id="primaryNavigation" aria-label="Navigasi utama">
+      <a href="index.html">Beranda</a>
+      <a href="browse.html">Jelajahi</a>
+      <a class="active" href="about.html" aria-current="page">Tentang aku</a>
+    </nav>
+    <div class="top-actions">
+      <button class="icon-button search-toggle" type="button" aria-label="Cari" title="Cari">
+        <i data-lucide="search"></i>
+      </button>
+      <button class="theme-toggle" type="button" aria-label="Ganti tema" title="Ganti tema">
+        <i class="theme-icon" data-lucide="moon"></i>
+      </button>
+      <button class="login-button" type="button">Masuk</button>
+      <button class="icon-button menu-button" type="button" aria-label="Menu" title="Menu" aria-expanded="false" aria-controls="primaryNavigation">
+        <i data-lucide="menu"></i>
+      </button>
+    </div>
+  </header>
+  <div class="action-notice" id="actionNotice" role="status" aria-live="polite" hidden></div>
+
+  <main class="about-page">
+    <section class="about-hero" aria-labelledby="aboutTitle">
+      <div>
+        <p class="eyebrow">TENTANG AKU</p>
+        <h1 id="aboutTitle">Halo, aku kreator Fitch.ai</h1>
+        <p class="about-lead">Aku sedang membangun Fitch.ai, sebuah katalog untuk membantu orang menjelajahi dan menemukan game indie.</p>
+      </div>
+      <div class="about-art" aria-hidden="true">
+        <span class="about-art-kicker">FITCH / ARCADE</span>
+        <span class="about-art-orbit"></span>
+        <span class="about-art-spark about-art-spark-one"></span>
+        <span class="about-art-spark about-art-spark-two"></span>
+        <span class="about-art-core">F</span>
+        <span class="about-art-label">PLAY<br>YOUR<br>STORY</span>
+        <span class="about-art-caption">INDIE GAMES FOR CURIOUS MINDS</span>
+      </div>
+    </section>
+    <section class="about-content" aria-label="Tentang proyek Fitch.ai">
+      <article>
+        <p class="eyebrow">PROYEK INI</p>
+        <h2>Ruang untuk game indie</h2>
+        <p>Fitch.ai menyatukan katalog game indie dengan pencarian dan filter genre agar pengunjung lebih mudah menemukan sesuatu yang menarik.</p>
+      </article>
+      <article>
+        <p class="eyebrow">MASIH BERKEMBANG</p>
+        <h2>Langkah berikutnya</h2>
+        <p>Profil pribadi, tautan game resmi, dan informasi kreator akan ditambahkan seiring proyek ini berkembang. Data game yang tampil sekarang masih berupa contoh.</p>
+      </article>
+    </section>
+    <a class="primary-button about-browse-link" href="browse.html">Jelajahi game <i data-lucide="arrow-right"></i></a>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

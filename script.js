@@ -52,28 +52,6 @@ function closeMenu() {
   menuButton.setAttribute('aria-expanded', 'false');
 }
 
-function setActiveNav(sectionId) {
-  navLinks.querySelectorAll('a').forEach(link => {
-    const isActive = link.hash === `#${sectionId}`;
-    link.classList.toggle('active', isActive);
-    if (isActive) link.setAttribute('aria-current', 'location');
-    else link.removeAttribute('aria-current');
-  });
-}
-
-if ('IntersectionObserver' in window) {
-  const sectionObserver = new IntersectionObserver(entries => {
-    const activeEntry = entries
-      .filter(entry => entry.isIntersecting)
-      .sort((entryA, entryB) => entryB.intersectionRatio - entryA.intersectionRatio)[0];
-    if (activeEntry) setActiveNav(activeEntry.target.id);
-  }, { rootMargin: '-20% 0px -60% 0px' });
-  document.querySelectorAll('.nav-links a').forEach(link => {
-    const section = document.querySelector(link.hash);
-    if (section) sectionObserver.observe(section);
-  });
-}
-
 function renderGames(list) {
   grid.innerHTML = list.map((game, index) => `
     <article class="game-card" data-index="${games.indexOf(game)}" role="button" tabindex="0" aria-label="Lihat detail ${game.title}" style="animation-delay:${index * 45}ms">
@@ -145,10 +123,13 @@ document.addEventListener('error', event => {
   if (fallback) fallback.hidden = false;
 }, true);
 
-renderGames(games);
-renderPopularGames();
+if (grid && searchInput) renderGames(games);
+if (popularList) renderPopularGames();
 
-searchInput.addEventListener('input', applyFilters);
+if (searchInput) {
+  searchInput.addEventListener('input', applyFilters);
+  if (new URLSearchParams(window.location.search).get('focus') === 'search') searchInput.focus();
+}
 menuButton.addEventListener('click', () => {
   const isOpen = menuButton.getAttribute('aria-expanded') === 'true';
   navLinks.classList.toggle('is-open', !isOpen);
@@ -157,7 +138,6 @@ menuButton.addEventListener('click', () => {
 navLinks.addEventListener('click', event => {
   const link = event.target.closest('a');
   if (!link) return;
-  setActiveNav(link.hash.slice(1));
   closeMenu();
 });
 document.addEventListener('click', event => {
@@ -180,27 +160,31 @@ document.querySelectorAll('.filter').forEach(button => {
   });
 });
 
-grid.addEventListener('click', event => {
-  const card = event.target.closest('.game-card');
-  if (!card) return;
-  openGameCard(card);
-});
-grid.addEventListener('keydown', event => {
-  if (event.key !== 'Enter' && event.key !== ' ') return;
-  const card = event.target.closest('.game-card');
-  if (!card) return;
-  event.preventDefault();
-  openGameCard(card);
-});
+if (grid) {
+  grid.addEventListener('click', event => {
+    const card = event.target.closest('.game-card');
+    if (!card) return;
+    openGameCard(card);
+  });
+  grid.addEventListener('keydown', event => {
+    if (event.key !== 'Enter' && event.key !== ' ') return;
+    const card = event.target.closest('.game-card');
+    if (!card) return;
+    event.preventDefault();
+    openGameCard(card);
+  });
+}
 
-dialog.querySelector('.dialog-close').addEventListener('click', () => dialog.close());
-dialog.addEventListener('close', () => {
-  playNotice.textContent = '';
-  playNotice.hidden = true;
-});
-dialog.addEventListener('click', event => {
-  if (event.target === dialog) dialog.close();
-});
+if (dialog) {
+  dialog.querySelector('.dialog-close').addEventListener('click', () => dialog.close());
+  dialog.addEventListener('close', () => {
+    playNotice.textContent = '';
+    playNotice.hidden = true;
+  });
+  dialog.addEventListener('click', event => {
+    if (event.target === dialog) dialog.close();
+  });
+}
 
 const themeToggle = document.querySelector('.theme-toggle');
 const themeColorMeta = document.querySelector('meta[name="theme-color"]');
@@ -210,7 +194,7 @@ updateThemeIcon();
 
 function updateThemeIcon() {
   const isDark = document.documentElement.dataset.theme === 'dark';
-  themeColorMeta.content = isDark ? '#111214' : '#f3f1ec';
+  themeColorMeta.content = isDark ? '#101010' : '#f5f2ed';
   themeToggle.innerHTML = `<i class="theme-icon" data-lucide="${isDark ? 'sun' : 'moon'}"></i>`;
   if (window.lucide) lucide.createIcons();
 }
@@ -223,33 +207,38 @@ themeToggle.addEventListener('click', () => {
   updateThemeIcon();
 });
 
-document.querySelector('[data-scroll="gameGrid"]').addEventListener('click', () => {
-  document.getElementById('browse').scrollIntoView({ behavior: 'smooth' });
-});
-
-document.querySelector('.text-button').addEventListener('click', () => {
-  searchInput.value = '';
-  activeFilter = 'All';
-  document.querySelectorAll('.filter').forEach(button => {
-    const isActive = button.dataset.filter === 'All';
-    button.classList.toggle('active', isActive);
-    button.setAttribute('aria-pressed', String(isActive));
+const seeAllButton = document.querySelector('.text-button');
+if (seeAllButton && searchInput) {
+  seeAllButton.addEventListener('click', () => {
+    searchInput.value = '';
+    activeFilter = 'All';
+    document.querySelectorAll('.filter').forEach(button => {
+      const isActive = button.dataset.filter === 'All';
+      button.classList.toggle('active', isActive);
+      button.setAttribute('aria-pressed', String(isActive));
+    });
+    applyFilters();
+    grid.scrollIntoView({ behavior: 'smooth', block: 'start' });
   });
-  applyFilters();
-  grid.scrollIntoView({ behavior: 'smooth', block: 'start' });
-});
+}
 
 document.querySelector('.search-toggle').addEventListener('click', () => {
-  document.getElementById('browse').scrollIntoView({ behavior: 'smooth' });
-  setTimeout(() => searchInput.focus(), 450);
+  if (searchInput) {
+    searchInput.focus();
+    return;
+  }
+  window.location.href = 'browse.html?focus=search';
 });
 
 document.querySelector('.login-button').addEventListener('click', () => {
   showNotice('Fitur masuk belum tersedia.');
 });
-document.querySelector('.play-button').addEventListener('click', () => {
-  playNotice.textContent = 'Tautan untuk memainkan game ini belum tersedia.';
-  playNotice.hidden = false;
-});
+const playButton = document.querySelector('.play-button');
+if (playButton) {
+  playButton.addEventListener('click', () => {
+    playNotice.textContent = 'Tautan untuk memainkan game ini belum tersedia.';
+    playNotice.hidden = false;
+  });
+}
 
 if (window.lucide) lucide.createIcons();
