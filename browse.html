@@ -49,13 +49,30 @@
         </div>
         <button class="text-button" type="button">Lihat semua <i data-lucide="arrow-right"></i></button>
       </div>
-      <p class="catalog-note">Game dan angka unduhan di katalog ini masih berupa data contoh.</p>
+      <p class="catalog-note">Katalog demo · rating dan angka unduhan adalah data contoh.</p>
 
       <div class="toolbar">
-        <div class="search-box">
-          <i data-lucide="search"></i>
-          <label class="visually-hidden" for="searchInput">Cari game atau genre</label>
-          <input id="searchInput" type="search" placeholder="Cari game atau genre..." autocomplete="off">
+        <div class="toolbar-search-sort">
+          <div class="search-box">
+            <i data-lucide="search"></i>
+            <label class="visually-hidden" for="searchInput">Cari game atau genre</label>
+            <input id="searchInput" type="search" placeholder="Cari game atau genre..." autocomplete="off">
+          </div>
+          <div class="sort-control">
+            <span class="sort-label" id="sortLabel">Urutkan</span>
+            <div class="sort-menu">
+              <button class="sort-trigger" id="sortTrigger" type="button" aria-haspopup="menu" aria-expanded="false" aria-labelledby="sortLabel sortValue">
+                <span id="sortValue">Rekomendasi</span>
+                <i data-lucide="chevron-down" aria-hidden="true"></i>
+              </button>
+              <div class="sort-options" id="sortOptions" role="menu" aria-labelledby="sortLabel" hidden>
+                <button class="sort-option" type="button" role="menuitemradio" data-sort="featured" aria-checked="true">Rekomendasi</button>
+                <button class="sort-option" type="button" role="menuitemradio" data-sort="title" aria-checked="false">Nama A–Z</button>
+                <button class="sort-option" type="button" role="menuitemradio" data-sort="rating" aria-checked="false">Rating tertinggi</button>
+                <button class="sort-option" type="button" role="menuitemradio" data-sort="downloads" aria-checked="false">Unduhan terbanyak</button>
+              </div>
+            </div>
+          </div>
         </div>
         <div class="filter-row" role="group" aria-label="Filter genre">
           <button class="filter active" type="button" data-filter="All" aria-pressed="true">Semua</button>

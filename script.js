@@ -22,6 +22,10 @@ const genreLabels = {
 };
 const grid = document.getElementById('gameGrid');
 const searchInput = document.getElementById('searchInput');
+const sortMenu = document.querySelector('.sort-menu');
+const sortTrigger = document.getElementById('sortTrigger');
+const sortOptions = document.getElementById('sortOptions');
+const sortValue = document.getElementById('sortValue');
 const emptyState = document.getElementById('emptyState');
 const resultsStatus = document.getElementById('resultsStatus');
 const popularList = document.getElementById('popularList');
@@ -32,7 +36,15 @@ const menuButton = document.querySelector('.menu-button');
 const navLinks = document.querySelector('.nav-links');
 const actionNotice = document.getElementById('actionNotice');
 let activeFilter = 'All';
+let activeSort = 'featured';
 let noticeTimeout;
+
+const sortComparators = {
+  featured: (gameA, gameB) => games.indexOf(gameA) - games.indexOf(gameB),
+  title: (gameA, gameB) => gameA.title.localeCompare(gameB.title, 'id'),
+  rating: (gameA, gameB) => Number(gameB.rating) - Number(gameA.rating) || gameA.title.localeCompare(gameB.title, 'id'),
+  downloads: (gameA, gameB) => gameB.downloads - gameA.downloads || gameA.title.localeCompare(gameB.title, 'id')
+};
 
 function formatDownloads(downloads) {
   return `${(downloads / 1000).toFixed(1)}k`;
@@ -96,7 +108,15 @@ function applyFilters() {
     const matchesSearch = !query || `${game.title} ${game.genre} ${genreLabels[game.genre]}`.toLowerCase().includes(query);
     return matchesFilter && matchesSearch;
   });
+  filtered.sort(sortComparators[activeSort] || sortComparators.featured);
   renderGames(filtered);
+}
+
+function closeSortMenu(restoreFocus) {
+  if (!sortTrigger || !sortOptions) return;
+  sortTrigger.setAttribute('aria-expanded', 'false');
+  sortOptions.hidden = true;
+  if (restoreFocus) sortTrigger.focus();
 }
 
 function openGameCard(card) {
@@ -129,6 +149,57 @@ if (popularList) renderPopularGames();
 if (searchInput) {
   searchInput.addEventListener('input', applyFilters);
   if (new URLSearchParams(window.location.search).get('focus') === 'search') searchInput.focus();
+}
+if (sortMenu && sortTrigger && sortOptions) {
+  const sortOptionButtons = Array.from(sortOptions.querySelectorAll('.sort-option'));
+
+  sortTrigger.addEventListener('click', () => {
+    const isOpening = sortTrigger.getAttribute('aria-expanded') !== 'true';
+    sortTrigger.setAttribute('aria-expanded', String(isOpening));
+    sortOptions.hidden = !isOpening;
+    if (isOpening) {
+      const selectedOption = sortOptions.querySelector('[aria-checked="true"]');
+      if (selectedOption) selectedOption.focus();
+    }
+  });
+
+  sortOptions.addEventListener('click', event => {
+    const selectedOption = event.target.closest('.sort-option');
+    if (!selectedOption) return;
+    activeSort = selectedOption.dataset.sort;
+    sortValue.textContent = selectedOption.textContent.trim();
+    sortOptionButtons.forEach(option => {
+      option.setAttribute('aria-checked', String(option === selectedOption));
+    });
+    closeSortMenu(true);
+    applyFilters();
+  });
+
+  sortMenu.addEventListener('keydown', event => {
+    const currentIndex = sortOptionButtons.indexOf(document.activeElement);
+    let nextIndex = -1;
+    if (event.key === 'Escape' && sortTrigger.getAttribute('aria-expanded') === 'true') {
+      event.preventDefault();
+      closeSortMenu(true);
+      return;
+    }
+    if (event.key === 'ArrowDown') nextIndex = currentIndex < 0 ? 0 : (currentIndex + 1) % sortOptionButtons.length;
+    else if (event.key === 'ArrowUp') nextIndex = currentIndex < 0 ? sortOptionButtons.length - 1 : (currentIndex - 1 + sortOptionButtons.length) % sortOptionButtons.length;
+    else if (event.key === 'Home') nextIndex = 0;
+    else if (event.key === 'End') nextIndex = sortOptionButtons.length - 1;
+    if (nextIndex < 0) return;
+    event.preventDefault();
+    sortTrigger.setAttribute('aria-expanded', 'true');
+    sortOptions.hidden = false;
+    sortOptionButtons[nextIndex].focus();
+  });
+
+  sortMenu.addEventListener('focusout', event => {
+    if (!sortMenu.contains(event.relatedTarget)) closeSortMenu(false);
+  });
+  document.addEventListener('click', event => {
+    if (!sortMenu.contains(event.target)) closeSortMenu(false);
+  });
 }
 menuButton.addEventListener('click', () => {
   const isOpen = menuButton.getAttribute('aria-expanded') === 'true';
