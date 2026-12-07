@@ -159,17 +159,6 @@ button { cursor: pointer; }
 }
 .icon-button:hover, .theme-toggle:hover { background: var(--surface-2); }
 .icon-button svg, .theme-toggle svg { width: 19px; }
-.login-button {
-  height: 40px;
-  padding: 0 18px;
-  border: 1px solid var(--text);
-  border-radius: 999px;
-  background: transparent;
-  color: var(--text);
-  font-weight: 700;
-  transition: background .2s ease, color .2s ease, border-color .2s ease;
-}
-.login-button:hover { background: var(--text); color: var(--bg); }
 .menu-button { display: none; }
 
 .hero {
@@ -732,7 +721,6 @@ img[hidden] { display: none; }
   .brand { font-size: 19px; }
   .brand-mark { width: 32px; height: 32px; }
   .search-toggle { display: none; }
-  .login-button { height: 36px; padding: 0 10px; font-size: 12px; }
   .nav-links { left: 20px; right: 20px; }
   .hero { min-height: auto; grid-template-columns: 1fr; padding: 20px 20px 32px; }
   .hero-copy { min-height: 360px; padding: 40px 0; }

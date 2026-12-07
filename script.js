@@ -230,9 +230,6 @@ document.querySelector('.search-toggle').addEventListener('click', () => {
   window.location.href = 'browse.html?focus=search';
 });
 
-document.querySelector('.login-button').addEventListener('click', () => {
-  showNotice('Fitur masuk belum tersedia.');
-});
 const playButton = document.querySelector('.play-button');
 if (playButton) {
   playButton.addEventListener('click', () => {
