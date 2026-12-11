@@ -265,7 +265,7 @@ updateThemeIcon();
 
 function updateThemeIcon() {
   const isDark = document.documentElement.dataset.theme === 'dark';
-  themeColorMeta.content = isDark ? '#101010' : '#f5f2ed';
+  themeColorMeta.content = isDark ? '#1B262C' : '#E3FDFD';
   themeToggle.innerHTML = `<i class="theme-icon" data-lucide="${isDark ? 'sun' : 'moon'}"></i>`;
   if (window.lucide) lucide.createIcons();
 }
